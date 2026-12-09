@@ -35,7 +35,7 @@ Data Dragon (CDN da Riot) ──► Retrofit/serialização ──► Repository
 | Cache de dados | Room | Base do modo offline |
 | Paginação | Paging 3 (`paging-compose`) | |
 | Imagens | Coil 3 | Cache em memória e em disco |
-| Testes | JUnit, MockK, Turbine, kotlinx-coroutines-test, MockWebServer, Compose UI Test | |
+| Testes | JUnit, MockK, Turbine, kotlinx-coroutines-test, MockWebServer, Robolectric, Compose UI Test | Robolectric roda Room e Android na JVM, sem emulador |
 | Qualidade | Android Lint + detekt (com regras de formatação e de Compose) | Ver decisão 4 |
 | CI | GitHub Actions (build, testes, lint) | |
 
@@ -67,10 +67,10 @@ Navigation Compose entra na versão 2, junto com a tela de detalhe.
 - [x] Montar as URLs de imagem (ícone, splash, loading)
 - [x] Testes com MockWebServer (sucesso, ordem da API, erro HTTP, JSON inválido e falha de conexão)
 
-### Etapa 4: cache offline
-- [ ] Criar a entidade e o DAO do Room para os campeões (com a posição original da API) e a versão do patch
-- [ ] Implementar o repository offline-first: lê do banco e atualiza da rede quando a versão muda
-- [ ] Testes do repository e do DAO
+### Etapa 4: cache offline ✅
+- [x] Criar a entidade e o DAO do Room para os campeões (com a posição original da API) e a versão do patch
+- [x] Implementar o repository offline-first: lê do banco e atualiza da rede quando a versão muda
+- [x] Testes do repository e do DAO (Robolectric + Room em memória)
 
 ### Etapa 5: paginação
 - [ ] Criar o `PagingSource` do Room começando depois dos 5 do carrossel
