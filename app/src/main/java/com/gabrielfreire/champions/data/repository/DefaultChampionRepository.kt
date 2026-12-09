@@ -1,13 +1,20 @@
 package com.gabrielfreire.champions.data.repository
 
+import androidx.paging.Pager
+import androidx.paging.PagingConfig
+import androidx.paging.PagingData
+import androidx.paging.map
 import com.gabrielfreire.champions.data.local.ChampionDao
+import com.gabrielfreire.champions.data.local.toDomain
 import com.gabrielfreire.champions.data.local.toEntity
 import com.gabrielfreire.champions.data.remote.ChampionRemoteDataSource
 import com.gabrielfreire.champions.data.remote.RemoteError
+import com.gabrielfreire.champions.domain.model.Champion
 import com.gabrielfreire.champions.domain.model.FailureReason
 import com.gabrielfreire.champions.domain.model.RefreshResult
 import com.gabrielfreire.champions.domain.repository.ChampionRepository
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -18,6 +25,14 @@ class DefaultChampionRepository @Inject constructor(
 ) : ChampionRepository {
 
     override fun observeChampionCount(): Flow<Int> = dao.observeCount()
+
+    override fun observeFirstChampions(count: Int): Flow<List<Champion>> =
+        dao.observeFirst(count).map { entities -> entities.map { it.toDomain() } }
+
+    override fun pagedChampions(skip: Int, pageSize: Int): Flow<PagingData<Champion>> = Pager(
+        config = PagingConfig(pageSize = pageSize, enablePlaceholders = false),
+        pagingSourceFactory = { dao.pagingSource(startPosition = skip) },
+    ).flow.map { pagingData -> pagingData.map { it.toDomain() } }
 
     override suspend fun refresh(): RefreshResult = try {
         val latestVersion = remote.fetchLatestVersion()
