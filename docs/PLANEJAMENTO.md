@@ -61,11 +61,11 @@ Navigation Compose entra na versão 2, junto com a tela de detalhe.
 - [x] Configurar o detekt (`detekt.yml`, regras de formatação e de Compose) e integrá-lo ao `check`
 - [x] Criar o pipeline de CI no GitHub Actions (build, testes unitários, Android Lint, detekt)
 
-### Etapa 3: camada de rede
-- [ ] Criar o cliente do Data Dragon (`versions.json`, `champion.json` em `pt_BR`)
-- [ ] Criar os DTOs e os mappers DTO → modelo de domínio
-- [ ] Montar as URLs de imagem (ícone, splash, loading)
-- [ ] Testes com MockWebServer (sucesso, erro HTTP, JSON inválido)
+### Etapa 3: camada de rede ✅
+- [x] Criar o cliente do Data Dragon (`versions.json`, `champion.json` em `pt_BR`)
+- [x] Criar os DTOs e os mappers DTO → modelo de domínio
+- [x] Montar as URLs de imagem (ícone, splash, loading)
+- [x] Testes com MockWebServer (sucesso, ordem da API, erro HTTP, JSON inválido e falha de conexão)
 
 ### Etapa 4: cache offline
 - [ ] Criar a entidade e o DAO do Room para os campeões (com a posição original da API) e a versão do patch
