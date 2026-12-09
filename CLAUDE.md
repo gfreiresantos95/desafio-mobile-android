@@ -43,9 +43,14 @@ O `champion.json` retorna a lista inteira de uma vez, sem paginação no servido
 ## Stack e build
 
 - Módulo único `:app`, pacote `com.gabrielfreire.champions`, UI em **Jetpack Compose** + Material 3 (tema em `ui/theme/`).
-- **AGP 9.x** com Kotlin embutido: não há plugin `org.jetbrains.kotlin.android`; apenas `kotlin.compose` é aplicado. Não adicione o plugin Kotlin Android manualmente.
+- Pacotes por camada: `data` (rede, Room, repositórios), `domain` (modelos e casos de uso), `ui` (telas, ViewModels, tema) e `di` (módulos Hilt). Crie cada pacote quando houver código para ele.
+- **Hilt**: `ChampionsApplication` (`@HiltAndroidApp`) e `MainActivity` (`@AndroidEntryPoint`). Use o dispatcher `@IoDispatcher` (`di/DispatchersModule.kt`) em vez de `Dispatchers.IO` direto, para poder trocá-lo nos testes. Processadores de anotação (Hilt, Room) usam **KSP**, não kapt.
+- **AGP 9.x** com Kotlin embutido: não há plugin `org.jetbrains.kotlin.android`. Não adicione esse plugin manualmente. A versão do Kotlin vem de `kotlin` no catálogo (via plugins `kotlin.compose`/`kotlin.serialization`).
+- **Kotlin fixado em 2.4.x**: as libs atuais exigem pelo menos Kotlin 2.4, e o processador do Hilt 2.61 não lê metadata 2.5. Só suba para 2.5+ junto com uma versão do Hilt que suporte.
 - Dependências e plugins centralizados no version catalog `gradle/libs.versions.toml` — adicione libs lá e referencie via `libs.*`.
-- `compileSdk`/`targetSdk` 37, Java 11, Gradle 9.5, configuration cache habilitado.
+- `compileSdk` 37.1 (exigido por Coil 3.7/Compose 1.13), `targetSdk` 37, Java 11, Gradle 9.5, configuration cache habilitado.
+- **detekt 1.23.8** (última estável) com `detekt-formatting` e Compose Rules 0.4.28. Versões mais novas das Compose Rules exigem o detekt 2.0, ainda em alfa. Configuração em `config/detekt/detekt.yml`, aplicada no projeto raiz; o `check` do `:app` depende dele.
+- CI: `.github/workflows/ci.yml` roda `./gradlew check assembleDebug` em push e PR para `main`/`develop`.
 - Regras R8 ficam em `app/src/main/keepRules/` (convenção do AGP 9, não `proguard-rules.pro`); minificação está desligada no release.
 
 ## Comandos
@@ -60,8 +65,11 @@ Use `./gradlew` (Git Bash) ou `.\gradlew.bat` (PowerShell).
 ./gradlew testDebugUnitTest --tests "com.gabrielfreire.champions.ExampleUnitTest.addition_isCorrect"  # um teste
 ./gradlew connectedDebugAndroidTest     # testes instrumentados (requer device/emulador)
 ./gradlew lintDebug                     # Android Lint
+./gradlew detekt                        # detekt (formatação + análise estática + Compose Rules)
+./gradlew detekt --auto-correct         # corrige automaticamente o que for de formatação
+./gradlew check                         # testes unitários + Android Lint + detekt (o mesmo que a CI)
 ```
 
-O detekt (com `detekt-formatting` e Compose Rules) será configurado na Etapa 2; quando estiver pronto, adicione o comando aqui.
+Rode `./gradlew check` antes de abrir um PR.
 
 Testes unitários ficam em `app/src/test/`, instrumentados/Compose UI em `app/src/androidTest/`.

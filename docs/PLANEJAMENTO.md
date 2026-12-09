@@ -54,12 +54,12 @@ Navigation Compose entra na versão 2, junto com a tela de detalhe.
 - [x] Preencher as colunas de novos requisitos e diferenciais no README
 - [x] Fechar as decisões em aberto (ver [Decisões](#decisões))
 
-### Etapa 2: fundação técnica
-- [ ] Adicionar as dependências da stack ao `libs.versions.toml`
-- [ ] Configurar o Hilt (`Application`, `@AndroidEntryPoint`)
-- [ ] Criar a estrutura de pacotes (`data`, `domain`, `ui`, `di`)
-- [ ] Configurar o detekt (`detekt.yml`, regras de formatação e de Compose) e integrá-lo ao `check`
-- [ ] Criar o pipeline de CI no GitHub Actions (build, testes unitários, Android Lint, detekt)
+### Etapa 2: fundação técnica ✅
+- [x] Adicionar as dependências da stack ao `libs.versions.toml`
+- [x] Configurar o Hilt (`Application`, `@AndroidEntryPoint`)
+- [x] Criar a estrutura de pacotes: `di` e `ui` criados; `data` e `domain` nascem na Etapa 3, junto com o primeiro código (o git não versiona pastas vazias)
+- [x] Configurar o detekt (`detekt.yml`, regras de formatação e de Compose) e integrá-lo ao `check`
+- [x] Criar o pipeline de CI no GitHub Actions (build, testes unitários, Android Lint, detekt)
 
 ### Etapa 3: camada de rede
 - [ ] Criar o cliente do Data Dragon (`versions.json`, `champion.json` em `pt_BR`)
@@ -101,7 +101,7 @@ Navigation Compose entra na versão 2, junto com a tela de detalhe.
 
    **Por quê:** o ktlint cuida só de formatação. O detekt cobre a formatação e também faz análise estática: complexidade, funções e classes longas, código morto e más práticas com coroutines. Como boa parte do código será escrita por um agente, essas regras funcionam como uma revisão automática que barra problemas antes do PR.
 
-   **Risco:** o detekt precisa de uma versão compatível com Kotlin 2.2 e AGP 9. Isso será verificado na Etapa 2. Se não houver versão estável compatível, a alternativa é usar o ktlint (via plugin Gradle) só para formatação, e esta decisão será revista.
+   **Verificação (Etapa 2):** o detekt 1.23.8, última versão estável, funciona com Kotlin 2.4 e AGP 9, então a decisão foi mantida. As versões mais novas das Compose Rules (0.5+) exigem o detekt 2.0, ainda em alfa. Por isso o projeto usa as Compose Rules 0.4.28, a última compatível com o detekt estável. Quando o detekt 2.0 for estável, os dois devem ser atualizados juntos.
 5. **Modularização:** fica para a versão 3, depois que tudo estiver finalizado. Até lá, o projeto usa um módulo único organizado por pacotes.
 
 ## Roadmap

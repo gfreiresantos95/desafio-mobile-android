@@ -14,7 +14,7 @@ Abaixo estão os requisitos básicos do desafio original. Como alguns deles est�
 |--------------------|------------------|
 | Versão mínima do SDK: 21 | Versão mínima do SDK: 24 (mínimo das versões atuais do Jetpack Compose e do Android Gradle Plugin) |
 | Tela deve ajustar em devices menores | Layout adaptável a telas pequenas e grandes e a fontes aumentadas |
-| Utilizar Kotlin | Kotlin 2.2 |
+| Utilizar Kotlin | Kotlin 2.4 |
 | Boa arquitetura, pode ser (mvc, mvp, mvvm, clean etc) | MVVM com camadas `data` / `domain` / `ui` (Clean Architecture enxuta) |
 | RxJava ou Coroutines | Coroutines + Flow |
 | Testes unitários | Testes unitários (JUnit, MockK, Turbine, MockWebServer) e testes de UI do Compose |
@@ -54,6 +54,14 @@ Registro de cada etapa do desenvolvimento: o que foi feito, como e por quê.
   - o código fica em um módulo único;
   - a análise estática usa **detekt** (com as regras de formatação do ktlint e as Compose Rules) além do Android Lint. O detekt foi escolhido porque, além de formatação, aponta complexidade e más práticas. Isso ajuda a revisar código escrito por um agente.
 - Roadmap: a versão 2 traz a tela de detalhe, a ordenação baseada em análises e a atualização do idioma. A versão 3 traz a modularização.
+
+### Passo 2: Fundação técnica
+- **Dependências:** todas as bibliotecas da stack foram adicionadas ao version catalog (`gradle/libs.versions.toml`), nas versões estáveis mais recentes.
+- **Kotlin 2.2 → 2.4:** as bibliotecas atuais foram compiladas com Kotlin 2.4/2.5, e o compilador 2.2 do template não conseguia lê-las. O Kotlin 2.5 também foi testado, mas o processador do Hilt ainda não o suporta. Por isso o projeto ficou no 2.4.21.
+- **compileSdk 37.1:** exigido pelas versões atuais do Coil e do Compose.
+- **Hilt:** configurado com `ChampionsApplication`, `MainActivity` como ponto de entrada e um módulo que fornece o dispatcher de I/O. Esse dispatcher é injetado para poder ser trocado nos testes.
+- **detekt:** a versão estável 1.23.8 roda com as regras de formatação (ktlint) e as Compose Rules. Ele faz parte do `./gradlew check`. O código do template foi ajustado para passar nas regras.
+- **CI:** um workflow do GitHub Actions roda testes unitários, Android Lint, detekt e o build debug a cada push ou PR para `main` e `develop`.
 
 ## Importante
 **Este projeto é de uso acadêmico e pessoal e não tem nenhuma relação com a empresa responsável pelo repositório original nem com qualquer outra organização privada ou pública.**
