@@ -63,5 +63,13 @@ Registro de cada etapa do desenvolvimento: o que foi feito, como e por quê.
 - **detekt:** a versão estável 1.23.8 roda com as regras de formatação (ktlint) e as Compose Rules. Ele faz parte do `./gradlew check`. O código do template foi ajustado para passar nas regras.
 - **CI:** um workflow do GitHub Actions roda testes unitários, Android Lint, detekt e o build debug a cada push ou PR para `main` e `develop`.
 
+### Passo 3: Camada de rede
+- **Validação da API:** antes de escrever código, as chamadas foram feitas direto no Data Dragon. A versão atual era a 16.24.1, com 173 campeões, e todas as URLs de imagem responderam. O JSON de teste foi recortado dessa resposta real.
+- **Cliente:** o Retrofit consome dois endpoints. O `versions.json` traz a versão mais recente do patch, e o `champion.json`, em `pt_BR`, traz todos os campeões.
+- **Modelo de domínio:** os DTOs da API são convertidos para um modelo `Champion` próprio do app, com nome, título, resumo, classes, dificuldade e URLs de ícone, splash e loading. Assim a UI não depende do formato da API.
+- **Ordem da API:** os campeões chegam como um mapa JSON, e a conversão preserva a ordem original, que é a usada no carrossel e na lista.
+- **Tratamento de erros:** toda falha de rede é classificada em três tipos: sem conexão, erro HTTP (com o código) e resposta inválida. As próximas camadas usam essa classificação para escolher a mensagem e oferecer "tentar novamente".
+- **Testes:** 9 testes cobrem o caminho feliz, a ordem dos campeões, o idioma pedido, a montagem das URLs, erro HTTP, JSON inválido e falha de conexão, usando um servidor HTTP simulado (MockWebServer).
+
 ## Importante
 **Este projeto é de uso acadêmico e pessoal e não tem nenhuma relação com a empresa responsável pelo repositório original nem com qualquer outra organização privada ou pública.**
