@@ -71,5 +71,12 @@ Registro de cada etapa do desenvolvimento: o que foi feito, como e por quê.
 - **Tratamento de erros:** toda falha de rede é classificada em três tipos: sem conexão, erro HTTP (com o código) e resposta inválida. As próximas camadas usam essa classificação para escolher a mensagem e oferecer "tentar novamente".
 - **Testes:** 9 testes cobrem o caminho feliz, a ordem dos campeões, o idioma pedido, a montagem das URLs, erro HTTP, JSON inválido e falha de conexão, usando um servidor HTTP simulado (MockWebServer).
 
+### Passo 4: Cache offline
+- **Banco local (Room):** guarda os campeões, com a posição de cada um na resposta da API, e a versão do patch que está salva. A troca de dados acontece em uma única transação, então a tela nunca vê o cache pela metade.
+- **Offline-first:** a tela sempre lê do banco. Ao atualizar, o app consulta só a lista de versões, que é pequena. O `champion.json` (~160 KB) só é baixado de novo quando sai um patch novo ou quando o cache está vazio.
+- **Falhas não apagam dados:** sem internet, com erro no servidor ou com resposta inválida (inclusive uma lista vazia), o cache anterior continua intacto. A atualização devolve um resultado (atualizado, já estava em dia ou falhou e por quê) em vez de lançar exceção, para a tela decidir o que mostrar.
+- **Migrações:** o schema do banco é exportado e versionado no repositório, preparando futuras mudanças de estrutura.
+- **Testes:** 11 testes novos do banco e do repositório. Eles rodam na JVM com **Robolectric** usando um banco em memória, sem emulador, então também rodam na CI. Cobrem a ordem da API, a troca do cache, a atualização quando sai um patch novo, o caso sem atualização e todos os cenários de falha.
+
 ## Importante
 **Este projeto é de uso acadêmico e pessoal e não tem nenhuma relação com a empresa responsável pelo repositório original nem com qualquer outra organização privada ou pública.**

@@ -1,0 +1,48 @@
+package com.gabrielfreire.champions.data.repository
+
+import com.gabrielfreire.champions.data.local.ChampionDao
+import com.gabrielfreire.champions.data.local.toEntity
+import com.gabrielfreire.champions.data.remote.ChampionRemoteDataSource
+import com.gabrielfreire.champions.data.remote.RemoteError
+import com.gabrielfreire.champions.domain.model.FailureReason
+import com.gabrielfreire.champions.domain.model.RefreshResult
+import com.gabrielfreire.champions.domain.repository.ChampionRepository
+import kotlinx.coroutines.flow.Flow
+import javax.inject.Inject
+import javax.inject.Singleton
+
+@Singleton
+class DefaultChampionRepository @Inject constructor(
+    private val remote: ChampionRemoteDataSource,
+    private val dao: ChampionDao,
+) : ChampionRepository {
+
+    override fun observeChampionCount(): Flow<Int> = dao.observeCount()
+
+    override suspend fun refresh(): RefreshResult = try {
+        val latestVersion = remote.fetchLatestVersion()
+        if (isCacheUpToDate(latestVersion)) {
+            RefreshResult.UpToDate
+        } else {
+            val champions = remote.fetchChampions(latestVersion)
+            if (champions.isEmpty()) {
+                // Nunca troca um cache bom por uma lista vazia.
+                RefreshResult.Failed(FailureReason.INVALID_DATA)
+            } else {
+                dao.replaceAll(latestVersion, champions.mapIndexed { index, champion -> champion.toEntity(index) })
+                RefreshResult.Updated
+            }
+        }
+    } catch (e: RemoteError) {
+        RefreshResult.Failed(e.toFailureReason())
+    }
+
+    private suspend fun isCacheUpToDate(latestVersion: String): Boolean =
+        dao.getCacheInfo()?.version == latestVersion && dao.count() > 0
+
+    private fun RemoteError.toFailureReason() = when (this) {
+        is RemoteError.Network -> FailureReason.NO_CONNECTION
+        is RemoteError.Http -> FailureReason.SERVER
+        is RemoteError.InvalidResponse -> FailureReason.INVALID_DATA
+    }
+}

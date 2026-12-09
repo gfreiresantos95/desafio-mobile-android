@@ -35,6 +35,9 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+    }
     buildFeatures {
         compose = true
         buildConfig = true
@@ -89,6 +92,8 @@ dependencies {
     testImplementation(libs.okhttp.mockwebserver)
     testImplementation(libs.androidx.paging.testing)
     testImplementation(libs.androidx.room.testing)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.test.core.ktx)
 
     // Testes instrumentados
     androidTestImplementation(platform(libs.androidx.compose.bom))
@@ -102,4 +107,9 @@ dependencies {
 // O detekt é configurado no projeto raiz e roda junto com o `check` (testes + Android Lint).
 tasks.named("check") {
     dependsOn(":detekt")
+}
+
+// Exporta o schema do Room para versionar e testar migrações futuras.
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
 }
