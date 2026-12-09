@@ -10,7 +10,7 @@ Estado atual: apenas o template "Empty Compose Activity" do Android Studio (`Mai
 
 ### Requisitos
 
-O `README.md` é a fonte da verdade. Ele compara os requisitos e diferenciais **antigos** (do desafio de 2020: minSdk 21, MVVM/Clean, RxJava/Coroutines, AAC, testes unitários, cache de imagens, tratamento de erros, offline, DI, constraints) com uma coluna de **novos requisitos** modernizados, ainda a ser preenchida. Quando os novos estiverem definidos, eles prevalecem; até lá, consulte o usuário em vez de presumir.
+O `README.md` é a fonte da verdade. Ele compara os requisitos e diferenciais **antigos** (do desafio de 2020: minSdk 21, MVVM/Clean, RxJava/Coroutines, AAC, testes unitários, cache de imagens, tratamento de erros, offline, DI, constraints) com uma coluna de **novos requisitos** modernizados, ainda parcialmente "a definir". Quando os novos estiverem definidos, eles prevalecem; até lá, consulte o usuário em vez de presumir.
 
 Itens obrigatórios da tela principal:
 - Carrossel superior com **5** campeões
@@ -31,6 +31,7 @@ O `champion.json` retorna a lista inteira de uma vez, sem paginação no servido
 
 - Projeto pessoal e acadêmico, sem relação com a empresa do desafio original: não use o nome nem a marca dessa empresa no código, nas strings ou nos recursos do app.
 - Branches: desenvolvimento em `develop` e PRs para `main`.
+- O plano de etapas, a stack proposta e as decisões em aberto estão em `docs/PLANEJAMENTO.md`. Marque as tarefas concluídas lá e, ao fim de cada etapa, registre um novo "Passo N" na seção **Documentação** do README (o que foi feito, como e por quê).
 - O README antigo pedia minSdk 21; o projeto usa `minSdk = 24` (mínimo das versões atuais do Compose/AGP).
 
 ## Stack e build
