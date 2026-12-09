@@ -78,5 +78,11 @@ Registro de cada etapa do desenvolvimento: o que foi feito, como e por quê.
 - **Migrações:** o schema do banco é exportado e versionado no repositório, preparando futuras mudanças de estrutura.
 - **Testes:** 11 testes novos do banco e do repositório. Eles rodam na JVM com **Robolectric** usando um banco em memória, sem emulador, então também rodam na CI. Cobrem a ordem da API, a troca do cache, a atualização quando sai um patch novo, o caso sem atualização e todos os cenários de falha.
 
+### Passo 5: Paginação
+- **Paginação local:** como a API entrega todos os campeões de uma vez, a paginação acontece sobre o banco local com o **Paging 3**. A lista carrega 20 campeões por página conforme o usuário rola a tela, o que dá o scroll infinito sem depender da internet.
+- **Carrossel e lista sem repetição:** um único caso de uso monta a tela principal. O carrossel recebe os 5 primeiros campeões, e a lista começa exatamente no 6º. As duas partes usam a mesma constante, então não há como um campeão aparecer nas duas.
+- **Atualização automática:** carrossel e lista observam o banco. Quando sai um patch novo e o cache é trocado, a tela recebe os dados novos sem precisar recarregar.
+- **Testes:** 5 testes novos rodam sobre o banco e o repositório reais, só com a rede simulada. Eles verificam a ordem, a ausência de repetição (carrossel + lista = todos os campeões), o carregamento por páginas, o caso com menos de 5 campeões e a atualização do carrossel. Para confirmar que os testes detectam erros de verdade, a lista foi deslocada em uma posição de propósito, e os testes falharam como esperado.
+
 ## Importante
 **Este projeto é de uso acadêmico e pessoal e não tem nenhuma relação com a empresa responsável pelo repositório original nem com qualquer outra organização privada ou pública.**
