@@ -77,13 +77,13 @@ Navigation Compose entra na versão 2, junto com a tela de detalhe.
 - [x] Criar o caso de uso que expõe o carrossel (5 itens) e a lista paginada
 - [x] Testes garantindo que nenhum campeão aparece nos dois
 
-### Etapa 6: tela principal
-- [ ] Carrossel superior com 5 campeões (`HorizontalPager`)
-- [ ] Lista vertical com scroll infinito (`LazyColumn` + `collectAsLazyPagingItems`)
-- [ ] Card do campeão: imagem, nome, título e tags
-- [ ] Estados de carregamento, erro (com "tentar novamente"), lista vazia e offline
-- [ ] Layout que se adapta a telas pequenas e grandes e a fontes aumentadas
-- [ ] Testes do ViewModel e testes de UI do Compose
+### Etapa 6: tela principal ✅
+- [x] Carrossel superior com 5 campeões (`HorizontalPager`)
+- [x] Lista vertical com scroll infinito (`LazyVerticalGrid` adaptativa + `collectAsLazyPagingItems`)
+- [x] Card do campeão: ícone, nome, título, classes (traduzidas) e dificuldade
+- [x] Estados de carregamento, erro (com "tentar novamente"), lista vazia e offline (snackbar sobre os dados salvos) + pull-to-refresh
+- [x] Layout que se adapta a telas pequenas e grandes e a fontes aumentadas
+- [x] Testes do ViewModel e testes de UI do Compose (Robolectric, rodam na CI)
 
 ### Etapa 7: acabamento
 - [ ] Revisar acessibilidade (content descriptions, contraste)

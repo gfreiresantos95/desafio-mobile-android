@@ -84,5 +84,20 @@ Registro de cada etapa do desenvolvimento: o que foi feito, como e por quê.
 - **Atualização automática:** carrossel e lista observam o banco. Quando sai um patch novo e o cache é trocado, a tela recebe os dados novos sem precisar recarregar.
 - **Testes:** 5 testes novos rodam sobre o banco e o repositório reais, só com a rede simulada. Eles verificam a ordem, a ausência de repetição (carrossel + lista = todos os campeões), o carregamento por páginas, o caso com menos de 5 campeões e a atualização do carrossel. Para confirmar que os testes detectam erros de verdade, a lista foi deslocada em uma posição de propósito, e os testes falharam como esperado.
 
+### Passo 6: Tela principal
+- **Carrossel:** mostra a arte (splash) dos 5 primeiros campeões, com nome, título e um indicador de página. Em telas largas, os cards têm largura máxima e os vizinhos ficam visíveis nas laterais.
+- **Lista com scroll infinito:** cada item traz ícone, nome, título, classes traduzidas (a API as envia em inglês) e dificuldade. A lista é uma grade adaptativa: 1 coluna no celular em pé e mais colunas em tablets ou na horizontal.
+- **Estados da tela:**
+  - primeira abertura sem dados salvos: tela de carregamento;
+  - falha sem dados salvos: mensagem explicando o motivo (sem conexão, servidor indisponível ou dados inesperados) e um botão "Tentar novamente";
+  - com dados salvos: a lista aparece normalmente, mesmo offline. Se a atualização falhar, um aviso (snackbar) informa que os dados exibidos são os salvos, com opção de tentar de novo;
+  - também é possível puxar a lista para baixo para atualizar (pull-to-refresh).
+- **Cache de imagens:** o Coil guarda as imagens em memória e em disco (até 100 MB), e as imagens já vistas aparecem offline.
+- **Telas pequenas e fontes grandes:** os textos têm limite de linhas e reticências, os cards não têm altura fixa e as telas de mensagem rolam se não couberem.
+- **Acessibilidade:** títulos de seção marcados como cabeçalhos, cada card lido como um bloco só e cada página do carrossel anunciada como "Destaque X de 5".
+- **Validação no aparelho:** o app foi instalado em um celular físico. O carrossel mostra Aatrox, Ahri, Akali, Akshan e Alistar, a lista começa em Ambessa (o 6º) e o scroll infinito vai até Zyra (o 173º).
+- **Testes:** 12 testes novos (7 do ViewModel e 5 de interface), totalizando 38. Os testes de interface também rodam na JVM com Robolectric e, por isso, entram na CI.
+- **Qualidade:** as Compose Rules do detekt apontaram problemas reais durante o desenvolvimento, como callbacks usados dentro de efeitos sem `rememberUpdatedState` e nomes de parâmetros fora do padrão, e todos foram corrigidos.
+
 ## Importante
 **Este projeto é de uso acadêmico e pessoal e não tem nenhuma relação com a empresa responsável pelo repositório original nem com qualquer outra organização privada ou pública.**
