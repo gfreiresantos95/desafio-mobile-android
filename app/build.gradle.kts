@@ -97,3 +97,8 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
 }
+
+// O detekt é configurado no projeto raiz e roda junto com o `check` (testes + Android Lint).
+tasks.named("check") {
+    dependsOn(":detekt")
+}
