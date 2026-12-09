@@ -72,10 +72,10 @@ Navigation Compose entra na versão 2, junto com a tela de detalhe.
 - [x] Implementar o repository offline-first: lê do banco e atualiza da rede quando a versão muda
 - [x] Testes do repository e do DAO (Robolectric + Room em memória)
 
-### Etapa 5: paginação
-- [ ] Criar o `PagingSource` do Room começando depois dos 5 do carrossel
-- [ ] Criar o caso de uso que expõe o carrossel (5 itens) e a lista paginada
-- [ ] Testes garantindo que nenhum campeão aparece nos dois
+### Etapa 5: paginação ✅
+- [x] Criar o `PagingSource` do Room começando depois dos 5 do carrossel
+- [x] Criar o caso de uso que expõe o carrossel (5 itens) e a lista paginada
+- [x] Testes garantindo que nenhum campeão aparece nos dois
 
 ### Etapa 6: tela principal
 - [ ] Carrossel superior com 5 campeões (`HorizontalPager`)

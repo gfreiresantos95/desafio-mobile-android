@@ -1,5 +1,7 @@
 package com.gabrielfreire.champions.domain.repository
 
+import androidx.paging.PagingData
+import com.gabrielfreire.champions.domain.model.Champion
 import com.gabrielfreire.champions.domain.model.RefreshResult
 import kotlinx.coroutines.flow.Flow
 
@@ -10,6 +12,12 @@ import kotlinx.coroutines.flow.Flow
 interface ChampionRepository {
     /** Quantidade de campeões no cache. Zero significa que ainda não há dados para exibir. */
     fun observeChampionCount(): Flow<Int>
+
+    /** Os primeiros [count] campeões, na ordem da API. Emite de novo quando o cache muda. */
+    fun observeFirstChampions(count: Int): Flow<List<Champion>>
+
+    /** Campeões paginados, na ordem da API, pulando os [skip] primeiros. */
+    fun pagedChampions(skip: Int, pageSize: Int): Flow<PagingData<Champion>>
 
     /** Atualiza o cache se houver versão nova. Nunca lança exceção; falhas vêm em [RefreshResult.Failed]. */
     suspend fun refresh(): RefreshResult
