@@ -19,27 +19,27 @@ Data Dragon (CDN da Riot) ──► Retrofit/serialização ──► Repository
 
 - **Fonte de dados:** Data Dragon (`versions.json` e `champion.json`). É pública e não exige API key.
 - **Paginação:** o `champion.json` traz todos os campeões de uma vez. A lista inteira é salva no Room e o Paging 3 pagina a partir do banco. Isso atende ao scroll infinito e ao uso offline ao mesmo tempo.
-- **Carrossel x lista:** o carrossel mostra os 5 primeiros campeões da ordenação escolhida e a lista começa no 6º, então nenhum campeão se repete.
+- **Carrossel x lista:** os campeões são exibidos na ordem em que vêm da API. O carrossel mostra os 5 primeiros e a lista começa no 6º, então nenhum campeão se repete. O campo `data` do `champion.json` é um objeto JSON (um mapa), então a posição de cada campeão precisa ser guardada no Room para preservar essa ordem.
+- **Idioma:** dados em `pt_BR` fixo.
 - **Atualização:** a versão do patch (`versions.json`) é guardada junto com o cache. Os dados só são baixados de novo quando sai um patch novo.
 
-## Stack proposta
+## Stack
 
-| Tema | Escolha proposta | Observação |
-|------|------------------|------------|
+| Tema | Escolha | Observação |
+|------|---------|------------|
 | UI | Jetpack Compose + Material 3 | Já configurado no template |
-| Arquitetura | MVVM + camadas `data` / `domain` / `ui` | Clean Architecture enxuta, módulo único no início |
+| Arquitetura | MVVM + camadas `data` / `domain` / `ui` | Clean Architecture enxuta, módulo único (modularização na versão 3) |
 | Assincronia | Coroutines + Flow | Substitui a opção RxJava |
 | Injeção de dependência | Hilt | Integração nativa com ViewModel e Compose |
 | Rede | Retrofit + OkHttp + kotlinx.serialization | |
 | Cache de dados | Room | Base do modo offline |
 | Paginação | Paging 3 (`paging-compose`) | |
 | Imagens | Coil 3 | Cache em memória e em disco |
-| Navegação | Navigation Compose | Só se houver tela de detalhe |
 | Testes | JUnit, MockK, Turbine, kotlinx-coroutines-test, MockWebServer, Compose UI Test | |
-| Qualidade | Android Lint + ktlint ou detekt | |
+| Qualidade | Android Lint + detekt (com regras de formatação e de Compose) | Ver decisão 4 |
 | CI | GitHub Actions (build, testes, lint) | |
 
-As escolhas desta tabela são propostas e serão confirmadas na Etapa 1.
+Navigation Compose entra na versão 2, junto com a tela de detalhe.
 
 ## Etapas
 
@@ -49,17 +49,17 @@ As escolhas desta tabela são propostas e serão confirmadas na Etapa 1.
 - [x] Revisar o `.gitignore`
 - [x] Commit inicial na `develop`
 
-### Etapa 1: planejamento e requisitos
+### Etapa 1: planejamento e requisitos ✅
 - [x] Escrever este plano (`docs/PLANEJAMENTO.md`)
-- [ ] Preencher as colunas de novos requisitos e diferenciais no README
-- [ ] Fechar as decisões em aberto (ver abaixo)
+- [x] Preencher as colunas de novos requisitos e diferenciais no README
+- [x] Fechar as decisões em aberto (ver [Decisões](#decisões))
 
 ### Etapa 2: fundação técnica
 - [ ] Adicionar as dependências da stack ao `libs.versions.toml`
 - [ ] Configurar o Hilt (`Application`, `@AndroidEntryPoint`)
 - [ ] Criar a estrutura de pacotes (`data`, `domain`, `ui`, `di`)
-- [ ] Configurar o ktlint/detekt
-- [ ] Criar o pipeline de CI no GitHub Actions (build, testes unitários, lint)
+- [ ] Configurar o detekt (`detekt.yml`, regras de formatação e de Compose) e integrá-lo ao `check`
+- [ ] Criar o pipeline de CI no GitHub Actions (build, testes unitários, Android Lint, detekt)
 
 ### Etapa 3: camada de rede
 - [ ] Criar o cliente do Data Dragon (`versions.json`, `champion.json` em `pt_BR`)
@@ -68,7 +68,7 @@ As escolhas desta tabela são propostas e serão confirmadas na Etapa 1.
 - [ ] Testes com MockWebServer (sucesso, erro HTTP, JSON inválido)
 
 ### Etapa 4: cache offline
-- [ ] Criar a entidade e o DAO do Room para os campeões e a versão do patch
+- [ ] Criar a entidade e o DAO do Room para os campeões (com a posição original da API) e a versão do patch
 - [ ] Implementar o repository offline-first: lê do banco e atualiza da rede quando a versão muda
 - [ ] Testes do repository e do DAO
 
@@ -85,19 +85,34 @@ As escolhas desta tabela são propostas e serão confirmadas na Etapa 1.
 - [ ] Layout que se adapta a telas pequenas e grandes e a fontes aumentadas
 - [ ] Testes do ViewModel e testes de UI do Compose
 
-### Etapa 7: tela de detalhe (diferencial)
-- [ ] Navegação lista → detalhe
-- [ ] Detalhe com lore, habilidades e skins (`champion/{id}.json`)
-
-### Etapa 8: acabamento
+### Etapa 7: acabamento
 - [ ] Revisar acessibilidade (content descriptions, contraste)
 - [ ] Ícone e nome do app
-- [ ] README final: screenshots, bibliotecas e versões, roadmap e melhorias
+- [ ] README final da versão 1: screenshots, bibliotecas e versões, roadmap e melhorias
 
-## Decisões em aberto
+## Decisões
 
-1. **Ordenação e critério do carrossel:** ordem alfabética, aleatória a cada abertura ou campeões "em destaque"?
-2. **Idioma dos dados:** `pt_BR` fixo ou seguir o idioma do aparelho?
-3. **Tela de detalhe:** entra no escopo ou fica no roadmap?
-4. **Lint:** ktlint ou detekt?
-5. **Modularização:** manter módulo único ou separar por camadas/features mais adiante?
+1. **Ordenação e critério do carrossel:** na versão 1, os campeões aparecem na ordem em que vêm da API. Na versão 2, a ordenação será alterada com base em análises.
+2. **Idioma dos dados:** na versão 1, `pt_BR` fixo. Na versão 2, essa funcionalidade será atualizada.
+3. **Tela de detalhe:** fica para a versão 2.
+4. **Lint: detekt.** Além do Android Lint, que já vem com o AGP e cobre problemas específicos do Android, o projeto usa o detekt com:
+   - o rule set `detekt-formatting`, que roda as regras do ktlint e garante um estilo de formatação único;
+   - as [Compose Rules](https://mrmans0n.github.io/compose-rules/), que verificam boas práticas de Compose (parâmetro `modifier`, estado, nomes de composables).
+
+   **Por quê:** o ktlint cuida só de formatação. O detekt cobre a formatação e também faz análise estática: complexidade, funções e classes longas, código morto e más práticas com coroutines. Como boa parte do código será escrita por um agente, essas regras funcionam como uma revisão automática que barra problemas antes do PR.
+
+   **Risco:** o detekt precisa de uma versão compatível com Kotlin 2.2 e AGP 9. Isso será verificado na Etapa 2. Se não houver versão estável compatível, a alternativa é usar o ktlint (via plugin Gradle) só para formatação, e esta decisão será revista.
+5. **Modularização:** fica para a versão 3, depois que tudo estiver finalizado. Até lá, o projeto usa um módulo único organizado por pacotes.
+
+## Roadmap
+
+### Versão 1 (etapas 0 a 7)
+App com a tela principal (carrossel + lista infinita), cache offline e dados em `pt_BR`, na ordem da API.
+
+### Versão 2
+- Tela de detalhe do campeão (lore, habilidades e skins via `champion/{id}.json`), com Navigation Compose
+- Ordenação do carrossel e da lista com base em análises
+- Idioma dos dados atualizado (configurável ou seguindo o idioma do aparelho)
+
+### Versão 3
+- Modularização do projeto (por camada e/ou por feature)

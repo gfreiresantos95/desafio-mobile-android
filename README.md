@@ -8,27 +8,28 @@ Como a API da Marvel foi descontinuada, optei por usar os dados de League of Leg
 Mais informações: [Riot Games Developer Portal](https://developer.riotgames.com/docs/portal)
 
 ## Requisitos
-Abaixo estão os requisitos básicos do desafio original. Como alguns deles estão desatualizados, a coluna da direita registra os requisitos atuais, para fins de comparação. Os itens marcados como "a definir" serão fechados na etapa de planejamento.
+Abaixo estão os requisitos básicos do desafio original. Como alguns deles estão desatualizados, a coluna da direita registra os requisitos atuais, para fins de comparação.
 
 | Requisitos Antigos | Novos Requisitos |
 |--------------------|------------------|
 | Versão mínima do SDK: 21 | Versão mínima do SDK: 24 (mínimo das versões atuais do Jetpack Compose e do Android Gradle Plugin) |
-| Tela deve ajustar em devices menores | A definir |
+| Tela deve ajustar em devices menores | Layout adaptável a telas pequenas e grandes e a fontes aumentadas |
 | Utilizar Kotlin | Kotlin 2.2 |
-| Boa arquitetura, pode ser (mvc, mvp, mvvm, clean etc) | A definir |
-| RxJava ou Coroutines | A definir |
-| Testes unitários | A definir |
-| Cache de imagens | A definir |
-| Tratamentos de erros | A definir |
-| Padrão de Projeto e boas práticas de Orientação a Objetos | A definir |
-| Google AAC (Android Architecture Components) | A definir |
+| Boa arquitetura, pode ser (mvc, mvp, mvvm, clean etc) | MVVM com camadas `data` / `domain` / `ui` (Clean Architecture enxuta) |
+| RxJava ou Coroutines | Coroutines + Flow |
+| Testes unitários | Testes unitários (JUnit, MockK, Turbine, MockWebServer) e testes de UI do Compose |
+| Cache de imagens | Coil 3, com cache em memória e em disco |
+| Tratamentos de erros | Estados de carregamento, erro com "tentar novamente", lista vazia e offline |
+| Padrão de Projeto e boas práticas de Orientação a Objetos | Repository, casos de uso e injeção de dependência; padrões verificados com Android Lint e detekt |
+| Google AAC (Android Architecture Components) | Jetpack: ViewModel, Room e Paging 3 |
 
 ## Diferenciais
 | Diferenciais Antigos | Novos Diferenciais |
 |----------------------|--------------------|
-| Construir layouts com Constraints | Interface em Jetpack Compose |
-| Trabalhar offline (cache dos dados) | A definir |
-| Injeção de dependência (dagger, koin, kodein) | A definir |
+| Construir layouts com Constraints | Interface em Jetpack Compose + Material 3 |
+| Trabalhar offline (cache dos dados) | Cache offline-first com Room, atualizado quando sai um patch novo do jogo |
+| Injeção de dependência (dagger, koin, kodein) | Hilt |
+| — | CI com GitHub Actions (build, testes e lint) |
 
 ## Itens Obrigatórios
 * Carrossel superior com 5 campeões
@@ -45,8 +46,14 @@ Registro de cada etapa do desenvolvimento: o que foi feito, como e por quê.
 - `.gitignore` revisado: ficam fora do repositório as saídas de build, configurações locais e da IDE, artefatos de release e arquivos com chaves.
 
 ### Passo 1: Planejamento
-- O desenvolvimento foi dividido em etapas e tarefas no documento [docs/PLANEJAMENTO.md](docs/PLANEJAMENTO.md), que também traz a stack proposta e as decisões em aberto.
+- O desenvolvimento foi dividido em etapas e tarefas no documento [docs/PLANEJAMENTO.md](docs/PLANEJAMENTO.md), que também traz a stack, as decisões e o roadmap.
 - A fonte de dados escolhida é o **Data Dragon**, a CDN pública da Riot, que não exige chave de API. Como ele devolve todos os campeões de uma vez, o scroll infinito será feito com paginação local sobre um cache no banco de dados. O mesmo cache permite usar o app offline.
+- Decisões da versão 1:
+  - os campeões aparecem na ordem em que vêm da API;
+  - os dados ficam em `pt_BR` fixo;
+  - o código fica em um módulo único;
+  - a análise estática usa **detekt** (com as regras de formatação do ktlint e as Compose Rules) além do Android Lint. O detekt foi escolhido porque, além de formatação, aponta complexidade e más práticas. Isso ajuda a revisar código escrito por um agente.
+- Roadmap: a versão 2 traz a tela de detalhe, a ordenação baseada em análises e a atualização do idioma. A versão 3 traz a modularização.
 
 ## Importante
 **Este projeto é de uso acadêmico e pessoal e não tem nenhuma relação com a empresa responsável pelo repositório original nem com qualquer outra organização privada ou pública.**
