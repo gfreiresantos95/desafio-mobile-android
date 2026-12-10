@@ -152,7 +152,10 @@ Registro de cada etapa do desenvolvimento: o que foi feito, como e por quê.
 - **Erro na CI:** uma execução falhou porque o Maven Central recusou um download com HTTP 429 (muitas requisições). A causa era o cache do Gradle nunca ser salvo, porque por padrão ele só é salvo na branch `main`, e todo o trabalho acontece na `develop`. Assim, cada execução baixava todas as dependências do zero. Três mudanças resolvem isso:
   - a `develop` também salva o cache, e os PRs o reaproveitam;
   - downloads que falham são repetidos com espera crescente;
-  - as dependências vêm primeiro do espelho oficial do Maven Central mantido pelo Google, com o Maven Central como alternativa. Essa última mudança foi necessária porque, no próprio PR desta etapa, a CI falhou duas vezes seguidas ao resolver o primeiro plugin: o limite do Maven Central persistia, e só repetir não bastava.
+  - as dependências vêm primeiro do espelho oficial do Maven Central mantido pelo Google, com o Maven Central como alternativa;
+  - saiu o plugin `foojay-resolver-convention`, que veio do template e não era usado (o projeto não declara toolchain de Java). Ele era o único que só existia no Gradle Plugin Portal.
+
+  As duas últimas mudanças foram necessárias porque, no próprio PR desta etapa, a CI falhou três vezes seguidas ao resolver esse plugin. Só repetir o download não bastava.
 
 ## Importante
 **Este projeto é de uso acadêmico e pessoal e não tem nenhuma relação com a empresa responsável pelo repositório original nem com qualquer outra organização privada ou pública.**
