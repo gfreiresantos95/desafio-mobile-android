@@ -1,5 +1,7 @@
 # Champions
 
+> **Projeto encerrado.** Esta versão cumpre todos os requisitos do desafio e não recebe mais melhorias. A evolução do app (versões 2, 3 e seguintes) continua no repositório [Wardex](https://github.com/gfreiresantos95/wardex).
+
 ## Sobre
 Este projeto nasceu de um desafio técnico usado em um processo seletivo para avaliar qualidade, arquitetura e organização de código no git. O objetivo era desenvolver um aplicativo Android nativo que mostrasse os personagens da Marvel. Hoje, uso o projeto para estudar desenvolvimento agêntico com o Claude Code.
 
@@ -63,10 +65,11 @@ Requer o JDK 17 ou superior e o Android SDK com a plataforma 37.
 | Testes | JUnit 4, MockK 1.14.13, Turbine 1.2.1, MockWebServer, Robolectric 4.18.1, Compose UI Test |
 | Qualidade | Android Lint, detekt 1.23.8 com ktlint (formatting) e Compose Rules 0.4.28, GitHub Actions |
 
-### Roadmap
+### Continuidade
+Com a versão 1, o projeto cumpre todos os requisitos e diferenciais do desafio e fica encerrado como está. As melhorias que estavam previstas continuam no repositório [Wardex](https://github.com/gfreiresantos95/wardex), criado para dar sequência ao app:
 - **Versão 2:** tela de detalhe do campeão (lore, habilidades e skins), ordenação baseada em análises e idioma dos dados configurável.
 - **Versão 3:** modularização do projeto.
-- **Melhorias futuras:** atualizar AGP, Compose e Kotlin 2.5 juntos, migrar para o detekt 2.0 quando for estável e adicionar testes de screenshot. A lista completa está em [docs/PLANEJAMENTO.md](docs/PLANEJAMENTO.md).
+- **Melhorias futuras:** atualizar AGP, Compose e Kotlin 2.5 juntos, migrar para o detekt 2.0 quando for estável e adicionar testes de screenshot. O plano original deste repositório está em [docs/PLANEJAMENTO.md](docs/PLANEJAMENTO.md).
 
 ## Documentação
 Registro de cada etapa do desenvolvimento: o que foi feito, como e por quê.
@@ -164,6 +167,11 @@ Registro de cada etapa do desenvolvimento: o que foi feito, como e por quê.
 - **Dependabot:** avisa sobre vulnerabilidades e abre PRs de atualização das dependências e das GitHub Actions, que só entram se forem revisados e mergeados manualmente. Ele está configurado para não sugerir versões que o projeto ainda não suporta: Kotlin 2.5, que o Hilt ainda não lê, e detekt 2.0 com as Compose Rules novas, que estão em alfa.
 - **Licença MIT:** o código fica aberto para estudo e portfólio, e qualquer pessoa pode reutilizá-lo citando o autor.
 - **Wiki, Projects e Issues desligados:** a documentação vive no próprio repositório (README, plano e `CLAUDE.md`), e o projeto é mantido só pelo autor.
+
+### Passo 10: Encerramento
+- **Projeto encerrado na versão 1:** ela cumpre todos os requisitos e diferenciais do desafio. As versões 2, 3 e as melhorias futuras continuam no repositório [Wardex](https://github.com/gfreiresantos95/wardex), e o README, o plano e o `CLAUDE.md` passaram a apontar para lá.
+- **Dependabot desligado:** o `.github/dependabot.yml` foi removido e as atualizações de segurança automáticas foram desativadas. Num repositório parado, os PRs semanais de atualização só gerariam trabalho sem benefício.
+- **Repositório arquivado:** depois do merge desta etapa, o repositório fica somente leitura no GitHub, preservando o código e o histórico como entregues.
 
 ## Licença
 Distribuído sob a licença MIT. Veja o arquivo [LICENSE](LICENSE).

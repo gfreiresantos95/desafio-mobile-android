@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Antigo desafio técnico de processo seletivo (Android), reaproveitado como projeto pessoal de estudo de **desenvolvimento agêntico com Claude Code**. O desafio original usava a Marvel API, que foi descontinuada; o app agora lista **campeões de League of Legends** com dados da Riot Games (daí o pacote `champions`). Os "personagens" do README são os campeões.
 
-Estado atual: versão 1 concluída (etapas 0 a 8 do plano): tela principal com carrossel, lista infinita, cache offline, tema e ícone próprios e previews de todas as telas e componentes.
+Estado atual: **projeto encerrado** na versão 1 (etapas 0 a 8 do plano), que cumpre todos os requisitos do desafio: tela principal com carrossel, lista infinita, cache offline, tema e ícone próprios e previews de todas as telas e componentes. O repositório está arquivado (somente leitura) e o Dependabot foi desligado. As versões 2, 3 e seguintes continuam no repositório [Wardex](https://github.com/gfreiresantos95/wardex): não implemente novas funcionalidades aqui.
 
 ### Requisitos
 
@@ -14,9 +14,8 @@ O `README.md` é a fonte da verdade. Ele compara os requisitos e diferenciais **
 
 ### Escopo por versão
 
-- **Versão 1 (atual):** só a tela principal. Campeões na **ordem em que vêm da API**, dados em **`pt_BR` fixo**, **módulo único** `:app`.
-- **Versão 2:** tela de detalhe (e Navigation Compose), ordenação baseada em análises e mudanças no idioma. Não implemente nada disso na versão 1.
-- **Versão 3:** modularização. Até lá, não crie novos módulos Gradle; organize o código por pacotes.
+- **Versão 1 (final deste repositório):** só a tela principal. Campeões na **ordem em que vêm da API**, dados em **`pt_BR` fixo**, **módulo único** `:app`.
+- **Versão 2** (tela de detalhe com Navigation Compose, ordenação baseada em análises e mudanças no idioma) e **versão 3** (modularização) ficam no [Wardex](https://github.com/gfreiresantos95/wardex). Não implemente nada disso aqui nem crie novos módulos Gradle.
 
 Itens obrigatórios da tela principal:
 - Carrossel superior com **5** campeões
@@ -37,8 +36,8 @@ O `champion.json` retorna a lista inteira de uma vez, sem paginação no servido
 
 - Projeto pessoal e acadêmico, sem relação com a empresa do desafio original: não use o nome nem a marca dessa empresa no código, nas strings ou nos recursos do app.
 - Branches: `develop` é a branch padrão e é **protegida**: só recebe mudanças por PR (branch `feature/*`, `chore/*` ou `docs/*` criada a partir dela) com a CI passando, e as branches são apagadas após o merge. A `main` não é usada no dia a dia. Wiki, Projects e Issues estão desligados: o projeto é mantido só pelo autor.
-- Dependabot (`.github/dependabot.yml`) abre PRs semanais para a `develop`. Ele ignora o Kotlin 2.5+ e o detekt 2.0 / Compose Rules 0.5+ (ver abaixo): ao liberar essas versões, remova o `ignore` correspondente. Código sob licença MIT (`LICENSE`).
-- O plano de etapas, a stack, as decisões (com justificativas) e o roadmap estão em `docs/PLANEJAMENTO.md`. Marque as tarefas concluídas lá e, ao fim de cada etapa, registre um novo "Passo N" na seção **Documentação** do README (o que foi feito, como e por quê).
+- Dependabot desligado com o encerramento do projeto (o `.github/dependabot.yml` foi removido e as atualizações de segurança automáticas, desativadas), para não gerar PRs de atualização num repositório parado. Código sob licença MIT (`LICENSE`).
+- O plano de etapas, a stack e as decisões (com justificativas) estão em `docs/PLANEJAMENTO.md`, e a seção **Documentação** do README registra cada etapa em um "Passo N" (o que foi feito, como e por quê). O roadmap das próximas versões segue no Wardex.
 - O README antigo pedia minSdk 21; o projeto usa `minSdk = 24` (mínimo das versões atuais do Compose/AGP).
 
 ## Stack e build
