@@ -142,5 +142,14 @@ Registro de cada etapa do desenvolvimento: o que foi feito, como e por quê.
 - **Limpeza:** foram removidos os recursos e testes de exemplo do template, e corrigidos avisos do Android Lint (rótulo repetido e um falso erro de ortografia, porque o lint assumia textos em inglês).
 - **Testes:** 39 no total.
 
+### Passo 8: Previews e estabilidade da CI
+- **Previews em todas as telas e componentes:** cada componente (card da lista, carrossel, indicador de página, carregamento e mensagens) tem preview nos modos claro e escuro. A tela principal tem uma preview para cada estado (conteúdo, atualizando, carregando, erro e vazio), também com fonte em 200% e em tablet. Assim dá para conferir o visual no Android Studio sem rodar o app.
+- **Como as previews foram organizadas:**
+  - duas anotações próprias evitam repetir configuração: `@PreviewThemes` (claro e escuro) para componentes e `@PreviewScreens` (claro, escuro, fonte grande e tablet) para telas;
+  - os dados de exemplo ficam em um só lugar e incluem um campeão com nome e título bem longos, para conferir as reticências;
+  - as previews não acessam a internet, então as imagens aparecem como um bloco na cor do tema, no tamanho e formato reais.
+- **Verificação:** além de compilar no `check`, cada preview foi renderizada com o Robolectric e as imagens foram conferidas uma a uma, nos dois modos.
+- **Erro na CI:** uma execução falhou porque o Maven Central recusou um download com HTTP 429 (muitas requisições). A causa era o cache do Gradle nunca ser salvo, porque por padrão ele só é salvo na branch `main`, e todo o trabalho acontece na `develop`. Assim, cada execução baixava todas as dependências do zero. Agora a `develop` também salva o cache, os PRs o reaproveitam, e downloads que falham são repetidos com espera crescente.
+
 ## Importante
 **Este projeto é de uso acadêmico e pessoal e não tem nenhuma relação com a empresa responsável pelo repositório original nem com qualquer outra organização privada ou pública.**
