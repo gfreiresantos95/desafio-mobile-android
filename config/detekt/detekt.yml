@@ -7,8 +7,8 @@ naming:
     # Composables usam PascalCase.
     ignoreAnnotated: [ 'Composable' ]
   TopLevelPropertyNaming:
-    # Constantes de Compose (cores, dimensões) usam PascalCase.
-    constantPattern: '[A-Z][A-Za-z0-9]*'
+    # Aceita SCREAMING_SNAKE_CASE e também PascalCase (constantes de Compose: cores, dimensões, test tags).
+    constantPattern: '[A-Z][A-Za-z0-9_]*'
 
 style:
   MagicNumber:
