@@ -31,7 +31,7 @@ class HomeScreenTest {
 
     private fun setScreen(uiState: HomeUiState, list: List<Champion> = emptyList()) {
         composeRule.setContent {
-            ChampionsTheme(dynamicColor = false) {
+            ChampionsTheme {
                 HomeScreen(
                     uiState = uiState,
                     champions = flowOf(PagingData.from(list)).collectAsLazyPagingItems(),

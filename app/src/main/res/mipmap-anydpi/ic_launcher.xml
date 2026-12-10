@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Ícone para Android 7.x (API 24 e 25), que não tem ícone adaptativo.
+    Vetorial em vez de PNG por densidade: um arquivo só, sem perder nitidez.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="@color/champions_navy"
+        android:pathData="M54,2a52,52 0,1 1,0 104a52,52 0,1 1,0 -104z" />
+    <path
+        android:pathData="M54,16a38,38 0,1 1,0 76a38,38 0,1 1,0 -76z"
+        android:strokeWidth="2.5"
+        android:strokeColor="@color/champions_gold" />
+    <path
+        android:pathData="M69.56,38.44A22,22 0,1 0,69.56 69.56"
+        android:strokeWidth="10"
+        android:strokeColor="@color/champions_gold"
+        android:strokeLineCap="round" />
+</vector>

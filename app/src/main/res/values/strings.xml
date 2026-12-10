@@ -1,5 +1,5 @@
-<resources>
-    <string name="app_name">champions</string>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="pt-rBR">
+    <string name="app_name">Champions</string>
 
     <!-- Tela principal -->
     <string name="home_title">Campeões</string>

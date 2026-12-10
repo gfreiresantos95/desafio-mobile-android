@@ -34,12 +34,13 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.gabrielfreire.champions.R
 import com.gabrielfreire.champions.domain.model.Champion
+import com.gabrielfreire.champions.ui.theme.Navy5
 
 private const val SPLASH_ASPECT_RATIO = 16f / 9f
 
-// Degradê sobre a arte: transparente até a metade, quase preto embaixo, para o texto ficar legível.
+// Degradê sobre a arte: transparente até a metade, azul-marinho quase opaco embaixo, para o texto ficar legível.
 private const val GRADIENT_START = 0.5f
-private const val GRADIENT_END_ALPHA = 0.8f
+private const val GRADIENT_END_ALPHA = 0.85f
 private const val SUBTITLE_ALPHA = 0.85f
 private val MaxPageWidth = 560.dp
 
@@ -100,7 +101,7 @@ private fun CarouselCard(
                     .background(
                         Brush.verticalGradient(
                             GRADIENT_START to Color.Transparent,
-                            1f to Color.Black.copy(alpha = GRADIENT_END_ALPHA)
+                            1f to Navy5.copy(alpha = GRADIENT_END_ALPHA)
                         )
                     ),
             )
@@ -142,7 +143,7 @@ private fun PageIndicator(
             val color = if (index == currentPage) {
                 MaterialTheme.colorScheme.primary
             } else {
-                MaterialTheme.colorScheme.outlineVariant
+                MaterialTheme.colorScheme.outline
             }
             Box(
                 modifier = Modifier
