@@ -33,10 +33,13 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.tooling.preview.PreviewParameter
+import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.paging.LoadState
+import androidx.paging.PagingData
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.paging.compose.itemKey
@@ -49,6 +52,10 @@ import com.gabrielfreire.champions.ui.home.components.FullScreenLoading
 import com.gabrielfreire.champions.ui.home.components.FullScreenMessage
 import com.gabrielfreire.champions.ui.home.components.fullScreenMessage
 import com.gabrielfreire.champions.ui.home.components.refreshMessage
+import com.gabrielfreire.champions.ui.preview.ChampionsPreview
+import com.gabrielfreire.champions.ui.preview.PreviewData
+import com.gabrielfreire.champions.ui.preview.PreviewScreens
+import kotlinx.coroutines.flow.flowOf
 
 /** Largura mínima de cada coluna da lista: 1 coluna em celulares, 2 ou mais em tablets e paisagem. */
 private val ListColumnMinWidth = 320.dp
@@ -189,4 +196,30 @@ private fun SectionTitle(
             .padding(start = 16.dp, end = 16.dp, top = 16.dp)
             .semantics { heading() },
     )
+}
+
+/** Previews da tela: cada uma recebe um estado e a lista paginada já carregada. */
+private class HomeUiStatePreviewProvider : PreviewParameterProvider<HomeUiState> {
+    override val values = sequenceOf(
+        HomeUiState.Content(carousel = PreviewData.carousel),
+        HomeUiState.Content(carousel = PreviewData.carousel, isRefreshing = true),
+        HomeUiState.Loading,
+        HomeUiState.Error(FailureReason.NO_CONNECTION),
+        HomeUiState.Empty,
+    )
+}
+
+@PreviewScreens
+@Composable
+private fun HomeScreenPreview(
+    @PreviewParameter(HomeUiStatePreviewProvider::class) uiState: HomeUiState,
+) {
+    ChampionsPreview {
+        HomeScreen(
+            uiState = uiState,
+            champions = flowOf(PagingData.from(PreviewData.list)).collectAsLazyPagingItems(),
+            onRefresh = {},
+            onRefreshErrorDismiss = {},
+        )
+    }
 }

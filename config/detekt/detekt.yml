@@ -16,7 +16,7 @@ style:
     excludes: [ '**/ui/theme/**', '**/test/**', '**/androidTest/**' ]
   UnusedPrivateMember:
     # Previews são privadas e só usadas pela IDE.
-    ignoreAnnotated: [ 'Preview' ]
+    ignoreAnnotated: [ 'Preview', 'PreviewThemes', 'PreviewScreens' ]
 
 complexity:
   LongParameterList:

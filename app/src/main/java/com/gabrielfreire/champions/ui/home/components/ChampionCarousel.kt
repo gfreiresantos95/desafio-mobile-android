@@ -34,6 +34,9 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.gabrielfreire.champions.R
 import com.gabrielfreire.champions.domain.model.Champion
+import com.gabrielfreire.champions.ui.preview.ChampionsPreview
+import com.gabrielfreire.champions.ui.preview.PreviewData
+import com.gabrielfreire.champions.ui.preview.PreviewThemes
 import com.gabrielfreire.champions.ui.theme.Navy5
 
 private const val SPLASH_ASPECT_RATIO = 16f / 9f
@@ -160,3 +163,19 @@ private object MaxWidthPageSize : PageSize {
 }
 
 const val ChampionCarouselTestTag = "champion_carousel"
+
+@PreviewThemes
+@Composable
+private fun ChampionCarouselPreview() {
+    ChampionsPreview {
+        ChampionCarousel(PreviewData.carousel, Modifier.padding(vertical = 16.dp))
+    }
+}
+
+@PreviewThemes
+@Composable
+private fun PageIndicatorPreview() {
+    ChampionsPreview {
+        PageIndicator(pageCount = 5, currentPage = 2, modifier = Modifier.padding(16.dp))
+    }
+}
