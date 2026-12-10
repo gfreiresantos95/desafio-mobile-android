@@ -149,7 +149,10 @@ Registro de cada etapa do desenvolvimento: o que foi feito, como e por quê.
   - os dados de exemplo ficam em um só lugar e incluem um campeão com nome e título bem longos, para conferir as reticências;
   - as previews não acessam a internet, então as imagens aparecem como um bloco na cor do tema, no tamanho e formato reais.
 - **Verificação:** além de compilar no `check`, cada preview foi renderizada com o Robolectric e as imagens foram conferidas uma a uma, nos dois modos.
-- **Erro na CI:** uma execução falhou porque o Maven Central recusou um download com HTTP 429 (muitas requisições). A causa era o cache do Gradle nunca ser salvo, porque por padrão ele só é salvo na branch `main`, e todo o trabalho acontece na `develop`. Assim, cada execução baixava todas as dependências do zero. Agora a `develop` também salva o cache, os PRs o reaproveitam, e downloads que falham são repetidos com espera crescente.
+- **Erro na CI:** uma execução falhou porque o Maven Central recusou um download com HTTP 429 (muitas requisições). A causa era o cache do Gradle nunca ser salvo, porque por padrão ele só é salvo na branch `main`, e todo o trabalho acontece na `develop`. Assim, cada execução baixava todas as dependências do zero. Três mudanças resolvem isso:
+  - a `develop` também salva o cache, e os PRs o reaproveitam;
+  - downloads que falham são repetidos com espera crescente;
+  - as dependências vêm primeiro do espelho oficial do Maven Central mantido pelo Google, com o Maven Central como alternativa. Essa última mudança foi necessária porque, no próprio PR desta etapa, a CI falhou duas vezes seguidas ao resolver o primeiro plugin: o limite do Maven Central persistia, e só repetir não bastava.
 
 ## Importante
 **Este projeto é de uso acadêmico e pessoal e não tem nenhuma relação com a empresa responsável pelo repositório original nem com qualquer outra organização privada ou pública.**

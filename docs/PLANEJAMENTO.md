@@ -95,7 +95,7 @@ Navigation Compose entra na versão 2, junto com a tela de detalhe.
 - [x] Previews de todas as telas e componentes nos modos claro e escuro (`@PreviewThemes`)
 - [x] Previews da tela principal em todos os estados, também com fonte em 200% e em tablet (`@PreviewScreens`)
 - [x] Dados de exemplo e placeholder de imagem para as previews (`ui/preview`)
-- [x] CI: salvar o cache do Gradle na `develop` e repetir downloads que falham (HTTP 429 do Maven Central)
+- [x] CI: salvar o cache do Gradle na `develop`, repetir downloads que falham e baixar do espelho do Maven Central mantido pelo Google (HTTP 429 do Maven Central)
 
 ## Decisões
 
