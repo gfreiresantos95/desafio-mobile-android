@@ -85,10 +85,11 @@ Navigation Compose entra na versão 2, junto com a tela de detalhe.
 - [x] Layout que se adapta a telas pequenas e grandes e a fontes aumentadas
 - [x] Testes do ViewModel e testes de UI do Compose (Robolectric, rodam na CI)
 
-### Etapa 7: acabamento
-- [ ] Revisar acessibilidade (content descriptions, contraste)
-- [ ] Ícone e nome do app
-- [ ] README final da versão 1: screenshots, bibliotecas e versões, roadmap e melhorias
+### Etapa 7: acabamento ✅
+- [x] Revisar acessibilidade (content descriptions, contraste)
+- [x] Ícone e nome do app
+- [x] README final da versão 1: screenshots, bibliotecas e versões, roadmap e melhorias
+- [x] Tema próprio (azul-marinho e dourado) com contraste verificado por teste nos modos claro e escuro
 
 ## Decisões
 
@@ -103,6 +104,17 @@ Navigation Compose entra na versão 2, junto com a tela de detalhe.
 
    **Verificação (Etapa 2):** o detekt 1.23.8, última versão estável, funciona com Kotlin 2.4 e AGP 9, então a decisão foi mantida. As versões mais novas das Compose Rules (0.5+) exigem o detekt 2.0, ainda em alfa. Por isso o projeto usa as Compose Rules 0.4.28, a última compatível com o detekt estável. Quando o detekt 2.0 for estável, os dois devem ser atualizados juntos.
 5. **Modularização:** fica para a versão 3, depois que tudo estiver finalizado. Até lá, o projeto usa um módulo único organizado por pacotes.
+6. **Tema e ícone (Etapa 7):** paleta própria em azul-marinho e dourado, inspirada no jogo, **sem cores dinâmicas** (Material You). Com elas, o app mudaria de cor conforme o papel de parede de cada aparelho e perderia a identidade.
+   - **Modo escuro:** fundo azul-marinho com o dourado como cor principal.
+   - **Modo claro:** o dourado claro não tem contraste sobre fundo claro (cerca de 2:1). Por isso o azul-marinho vira a cor principal, e o dourado aparece escurecido ou como fundo das etiquetas.
+   - **Contraste:** um teste unitário (`ColorContrastTest`) calcula o contraste dos pares de cores usados na tela nos dois modos e falha se algum ficar abaixo da WCAG AA (4,5:1 para texto e 3:1 para elementos gráficos). Assim, uma mudança futura na paleta não piora a legibilidade sem que a CI perceba.
+   - **Ícone:** letra "C" dourada dentro de um anel, sobre fundo azul-marinho. É adaptativo e tem versão monocromática (ícones temáticos do Android 13+). Para Android 7 (API 24 e 25), que não tem ícone adaptativo, há uma versão vetorial no lugar dos PNGs por densidade.
+
+## Melhorias futuras (fora do roadmap)
+- Atualizar AGP, Compose BOM e Kotlin 2.5 juntos quando o Hilt suportar metadata 2.5
+- Migrar para o detekt 2.0 e as Compose Rules 0.6+ quando o detekt 2.0 for estável
+- Testes de screenshot (por exemplo, Roborazzi) para detectar mudanças visuais nos modos claro e escuro
+- Fonte própria nos títulos, para aproximar ainda mais a identidade do jogo
 
 ## Roadmap
 

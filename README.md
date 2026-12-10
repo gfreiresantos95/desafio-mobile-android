@@ -37,6 +37,37 @@ Abaixo estão os requisitos básicos do desafio original. Como alguns deles est�
 * Scroll infinito
 * As informações exibidas ficam a critério, por exemplo: nome, descrição, imagens ou outras informações dos campeões
 
+## Versão 1
+
+### Capturas de tela
+<img src="docs/images/icone.png" alt="Ícone do app: letra C dourada dentro de um anel, sobre fundo azul-marinho" width="320" />
+
+### Como rodar
+Requer o JDK 17 ou superior e o Android SDK com a plataforma 37.
+
+```bash
+./gradlew installDebug   # instala no aparelho ou emulador conectado
+./gradlew check          # testes, Android Lint e detekt (o mesmo que a CI roda)
+```
+
+### Tecnologias
+| Área | Bibliotecas e versões |
+|------|-----------------------|
+| Linguagem e build | Kotlin 2.4.21, Android Gradle Plugin 9.3.3, Gradle 9.5, KSP 2.3.15 |
+| Interface | Jetpack Compose (BOM 2026.02.01), Material 3 |
+| Arquitetura | ViewModel e Lifecycle 2.11.1, Coroutines 1.11.0 + Flow |
+| Injeção de dependência | Hilt 2.61 |
+| Rede | Retrofit 3.0.0, OkHttp 5.5.1, kotlinx.serialization 1.13.0 |
+| Cache e paginação | Room 2.8.5, Paging 3.5.3 |
+| Imagens | Coil 3.7.0 |
+| Testes | JUnit 4, MockK 1.14.13, Turbine 1.2.1, MockWebServer, Robolectric 4.18.1, Compose UI Test |
+| Qualidade | Android Lint, detekt 1.23.8 com ktlint (formatting) e Compose Rules 0.4.28, GitHub Actions |
+
+### Roadmap
+- **Versão 2:** tela de detalhe do campeão (lore, habilidades e skins), ordenação baseada em análises e idioma dos dados configurável.
+- **Versão 3:** modularização do projeto.
+- **Melhorias futuras:** atualizar AGP, Compose e Kotlin 2.5 juntos, migrar para o detekt 2.0 quando for estável e adicionar testes de screenshot. A lista completa está em [docs/PLANEJAMENTO.md](docs/PLANEJAMENTO.md).
+
 ## Documentação
 Registro de cada etapa do desenvolvimento: o que foi feito, como e por quê.
 
@@ -98,6 +129,18 @@ Registro de cada etapa do desenvolvimento: o que foi feito, como e por quê.
 - **Validação no aparelho:** o app foi instalado em um celular físico. O carrossel mostra Aatrox, Ahri, Akali, Akshan e Alistar, a lista começa em Ambessa (o 6º) e o scroll infinito vai até Zyra (o 173º).
 - **Testes:** 12 testes novos (7 do ViewModel e 5 de interface), totalizando 38. Os testes de interface também rodam na JVM com Robolectric e, por isso, entram na CI.
 - **Qualidade:** as Compose Rules do detekt apontaram problemas reais durante o desenvolvimento, como callbacks usados dentro de efeitos sem `rememberUpdatedState` e nomes de parâmetros fora do padrão, e todos foram corrigidos.
+
+### Passo 7: Acabamento
+- **Tema próprio:** azul-marinho e dourado, inspirados no jogo, no lugar das cores dinâmicas do Android (que mudariam a cor do app conforme o papel de parede). No modo escuro, o fundo é azul-marinho e o dourado é a cor principal. No modo claro, o dourado claro ficaria ilegível sobre o fundo claro, então o azul-marinho assume os botões e indicadores, e o dourado aparece nas etiquetas de classe.
+- **Contraste garantido por teste:** um teste calcula o contraste de cada par de cores usado na tela, nos dois modos, e falha se algum ficar abaixo do padrão WCAG AA. Para confirmar que ele funciona, o dourado claro foi colocado de propósito como cor de botão no modo claro, e o teste falhou (contraste de 2,2, quando o mínimo é 4,5).
+- **Acessibilidade:**
+  - os pontos do indicador do carrossel ganharam mais contraste;
+  - o degradê atrás do texto do carrossel ficou mais escuro, para o nome continuar legível sobre artes claras;
+  - as imagens são decorativas, sem descrição, porque o nome do campeão já aparece em texto ao lado. Assim o leitor de tela não repete a informação.
+- **Nome e ícone:** o app passou a se chamar "Champions". O ícone é uma letra "C" dourada dentro de um anel, sobre fundo azul-marinho. Ele é adaptativo, tem versão monocromática para os ícones temáticos do Android 13+ e é vetorial também no Android 7.
+- **Abertura sem piscar:** a janela usa a cor de fundo do tema (clara ou azul-marinho) antes do Compose desenhar a tela.
+- **Limpeza:** foram removidos os recursos e testes de exemplo do template, e corrigidos avisos do Android Lint (rótulo repetido e um falso erro de ortografia, porque o lint assumia textos em inglês).
+- **Testes:** 39 no total.
 
 ## Importante
 **Este projeto é de uso acadêmico e pessoal e não tem nenhuma relação com a empresa responsável pelo repositório original nem com qualquer outra organização privada ou pública.**

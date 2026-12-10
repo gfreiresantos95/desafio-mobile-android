@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Antigo desafio técnico de processo seletivo (Android), reaproveitado como projeto pessoal de estudo de **desenvolvimento agêntico com Claude Code**. O desafio original usava a Marvel API, que foi descontinuada; o app agora lista **campeões de League of Legends** com dados da Riot Games (daí o pacote `champions`). Os "personagens" do README são os campeões.
 
-Estado atual: apenas o template "Empty Compose Activity" do Android Studio (`MainActivity` com `Greeting`), sem nenhuma feature implementada.
+Estado atual: versão 1 concluída (etapas 0 a 7 do plano): tela principal com carrossel, lista infinita, cache offline, tema e ícone próprios.
 
 ### Requisitos
 
@@ -55,6 +55,8 @@ O `champion.json` retorna a lista inteira de uma vez, sem paginação no servido
   - Componentes ficam em `ui/home/components`. Todo texto visível vai em `res/values/strings.xml` (pt-BR). As classes dos campeões vêm em inglês da API e são traduzidas em `tagLabel()`.
   - A lista usa `LazyVerticalGrid` com `GridCells.Adaptive`, para ter mais colunas em telas largas. Itens de largura total (títulos, carrossel) usam `fullWidthItem`.
 - **Imagens:** só com `AsyncImage` do Coil. O `ImageLoader` vem do Hilt (`di/ImageModule`) e é registrado em `ChampionsApplication` (`SingletonImageLoader.Factory`), com cache em memória e disco e o mesmo `OkHttpClient` da API.
+- **Tema** (`ui/theme`): paleta azul-marinho e dourado, **sem cores dinâmicas** (decisão 6 do plano). Use sempre `MaterialTheme.colorScheme`, nunca cores fixas nos componentes (a exceção é o texto branco sobre o degradê do carrossel). Ao mudar a paleta, mantenha o `ColorContrastTest` passando (WCAG AA nos modos claro e escuro) e atualize `res/values/colors.xml`, usado pelo ícone e pelo fundo da janela.
+- **Ícone:** adaptativo e vetorial (`drawable/ic_launcher_*`, `mipmap-anydpi-v26`), com versão vetorial para API 24 e 25 em `mipmap-anydpi`. Não há PNGs por densidade.
 - As Compose Rules do detekt exigem: parâmetro `modifier: Modifier = Modifier` em composables que emitem UI, callbacks no presente (`onRefresh`, não `onRefreshed`) e `rememberUpdatedState` para callbacks usados dentro de `LaunchedEffect`.
 - Testes de ViewModel usam `testutil/MainDispatcherRule` e `testutil/FakeChampionRepository`. Testes de UI usam `createComposeRule()` com Robolectric e `PagingData.from(lista)`. Evite `asSnapshot()` em fluxos com `cachedIn(viewModelScope)`, porque ele trava; a paginação é testada em `GetChampionsFeedUseCaseTest`.
 - Testes que usam Room rodam na JVM com **Robolectric** (`@RunWith(RobolectricTestRunner::class)` + `testutil/inMemoryDatabase()`), então também rodam na CI. Use `testutil/champion(id)` para criar campeões de teste.
@@ -75,9 +77,9 @@ Use `./gradlew` (Git Bash) ou `.\gradlew.bat` (PowerShell).
 ./gradlew assembleDebug                 # build do APK debug
 ./gradlew installDebug                  # instala no device/emulador conectado
 ./gradlew testDebugUnitTest             # testes unitários (JVM)
-./gradlew testDebugUnitTest --tests "com.gabrielfreire.champions.ExampleUnitTest"            # uma classe
-./gradlew testDebugUnitTest --tests "com.gabrielfreire.champions.ExampleUnitTest.addition_isCorrect"  # um teste
-./gradlew connectedDebugAndroidTest     # testes instrumentados (requer device/emulador)
+./gradlew testDebugUnitTest --tests "com.gabrielfreire.champions.ui.home.HomeViewModelTest"            # uma classe
+./gradlew testDebugUnitTest --tests "com.gabrielfreire.champions.ui.theme.ColorContrastTest.modo*"     # testes pelo nome
+./gradlew connectedDebugAndroidTest     # testes instrumentados (requer device/emulador; hoje não há nenhum)
 ./gradlew lintDebug                     # Android Lint
 ./gradlew detekt                        # detekt (formatação + análise estática + Compose Rules)
 ./gradlew detekt --auto-correct         # corrige automaticamente o que for de formatação
@@ -86,4 +88,4 @@ Use `./gradlew` (Git Bash) ou `.\gradlew.bat` (PowerShell).
 
 Rode `./gradlew check` antes de abrir um PR.
 
-Testes unitários ficam em `app/src/test/`, instrumentados/Compose UI em `app/src/androidTest/`.
+Todos os testes, inclusive os de UI do Compose, ficam em `app/src/test/` e rodam na JVM (Robolectric). `app/src/androidTest/` fica para testes que realmente precisem de aparelho.
