@@ -157,5 +157,16 @@ Registro de cada etapa do desenvolvimento: o que foi feito, como e por quê.
 
   As duas últimas mudanças foram necessárias porque, no próprio PR desta etapa, a CI falhou três vezes seguidas ao resolver esse plugin. Só repetir o download não bastava.
 
+### Passo 9: Configuração do repositório
+- **Branch padrão `develop`:** é onde está o código atual, então é o README dela que aparece na página do repositório.
+- **`develop` protegida:** só recebe mudanças por PR com a CI passando, e não aceita force push nem exclusão. Assim nenhuma mudança entra sem build, testes e análise estática.
+- **Limpeza de branches:** as branches das etapas são apagadas automaticamente depois do merge. O histórico continua nos PRs.
+- **Dependabot:** avisa sobre vulnerabilidades e abre PRs de atualização das dependências e das GitHub Actions, que só entram se forem revisados e mergeados manualmente. Ele está configurado para não sugerir versões que o projeto ainda não suporta: Kotlin 2.5, que o Hilt ainda não lê, e detekt 2.0 com as Compose Rules novas, que estão em alfa.
+- **Licença MIT:** o código fica aberto para estudo e portfólio, e qualquer pessoa pode reutilizá-lo citando o autor.
+- **Wiki, Projects e Issues desligados:** a documentação vive no próprio repositório (README, plano e `CLAUDE.md`), e o projeto é mantido só pelo autor.
+
+## Licença
+Distribuído sob a licença MIT. Veja o arquivo [LICENSE](LICENSE).
+
 ## Importante
 **Este projeto é de uso acadêmico e pessoal e não tem nenhuma relação com a empresa responsável pelo repositório original nem com qualquer outra organização privada ou pública.**

@@ -36,7 +36,8 @@ O `champion.json` retorna a lista inteira de uma vez, sem paginação no servido
 ### Outros pontos
 
 - Projeto pessoal e acadêmico, sem relação com a empresa do desafio original: não use o nome nem a marca dessa empresa no código, nas strings ou nos recursos do app.
-- Branches: desenvolvimento em `develop` e PRs para `main`.
+- Branches: `develop` é a branch padrão e é **protegida**: só recebe mudanças por PR (branch `feature/*`, `chore/*` ou `docs/*` criada a partir dela) com a CI passando, e as branches são apagadas após o merge. A `main` não é usada no dia a dia. Wiki, Projects e Issues estão desligados: o projeto é mantido só pelo autor.
+- Dependabot (`.github/dependabot.yml`) abre PRs semanais para a `develop`. Ele ignora o Kotlin 2.5+ e o detekt 2.0 / Compose Rules 0.5+ (ver abaixo): ao liberar essas versões, remova o `ignore` correspondente. Código sob licença MIT (`LICENSE`).
 - O plano de etapas, a stack, as decisões (com justificativas) e o roadmap estão em `docs/PLANEJAMENTO.md`. Marque as tarefas concluídas lá e, ao fim de cada etapa, registre um novo "Passo N" na seção **Documentação** do README (o que foi feito, como e por quê).
 - O README antigo pedia minSdk 21; o projeto usa `minSdk = 24` (mínimo das versões atuais do Compose/AGP).
 
