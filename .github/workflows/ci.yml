@@ -24,11 +24,21 @@ jobs:
           distribution: temurin
           java-version: 25
 
+      # Por padrão, o cache do Gradle só é salvo na branch padrão (main). Como o trabalho acontece
+      # na develop, sem isso nenhum cache era salvo, toda execução baixava as dependências do zero
+      # e o Maven Central chegou a recusar downloads com HTTP 429 (Too Many Requests).
+      # Agora main e develop salvam o cache, e os PRs leem o cache da branch de destino.
       - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' && github.ref != 'refs/heads/develop' }}
 
       # `check` = testes unitários + Android Lint + detekt
       - name: Check
-        run: ./gradlew check assembleDebug --console=plain
+        # Mais tentativas, com espera crescente, quando um repositório Maven falha temporariamente.
+        run: >-
+          ./gradlew check assembleDebug --console=plain
+          -Dorg.gradle.internal.repository.max.retries=5
+          -Dorg.gradle.internal.repository.initial.backoff=2000
 
       - name: Relatórios
         if: always()
