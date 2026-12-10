@@ -24,6 +24,9 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.gabrielfreire.champions.R
 import com.gabrielfreire.champions.domain.model.Champion
+import com.gabrielfreire.champions.ui.preview.ChampionsPreview
+import com.gabrielfreire.champions.ui.preview.PreviewData
+import com.gabrielfreire.champions.ui.preview.PreviewThemes
 
 /** Item da lista vertical: ícone, nome, título, classes e dificuldade. */
 @OptIn(ExperimentalLayoutApi::class)
@@ -97,5 +100,21 @@ private fun TagLabel(
             color = MaterialTheme.colorScheme.onSecondaryContainer,
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
         )
+    }
+}
+
+@PreviewThemes
+@Composable
+private fun ChampionListItemPreview() {
+    ChampionsPreview {
+        ChampionListItem(PreviewData.list.first(), Modifier.padding(16.dp))
+    }
+}
+
+@PreviewThemes
+@Composable
+private fun ChampionListItemLongTextPreview() {
+    ChampionsPreview {
+        ChampionListItem(PreviewData.list.last(), Modifier.padding(16.dp))
     }
 }

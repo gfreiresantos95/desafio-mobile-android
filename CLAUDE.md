@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Antigo desafio técnico de processo seletivo (Android), reaproveitado como projeto pessoal de estudo de **desenvolvimento agêntico com Claude Code**. O desafio original usava a Marvel API, que foi descontinuada; o app agora lista **campeões de League of Legends** com dados da Riot Games (daí o pacote `champions`). Os "personagens" do README são os campeões.
 
-Estado atual: versão 1 concluída (etapas 0 a 7 do plano): tela principal com carrossel, lista infinita, cache offline, tema e ícone próprios.
+Estado atual: versão 1 concluída (etapas 0 a 8 do plano): tela principal com carrossel, lista infinita, cache offline, tema e ícone próprios e previews de todas as telas e componentes.
 
 ### Requisitos
 
@@ -57,6 +57,7 @@ O `champion.json` retorna a lista inteira de uma vez, sem paginação no servido
 - **Imagens:** só com `AsyncImage` do Coil. O `ImageLoader` vem do Hilt (`di/ImageModule`) e é registrado em `ChampionsApplication` (`SingletonImageLoader.Factory`), com cache em memória e disco e o mesmo `OkHttpClient` da API.
 - **Tema** (`ui/theme`): paleta azul-marinho e dourado, **sem cores dinâmicas** (decisão 6 do plano). Use sempre `MaterialTheme.colorScheme`, nunca cores fixas nos componentes (a exceção é o texto branco sobre o degradê do carrossel). Ao mudar a paleta, mantenha o `ColorContrastTest` passando (WCAG AA nos modos claro e escuro) e atualize `res/values/colors.xml`, usado pelo ícone e pelo fundo da janela.
 - **Ícone:** adaptativo e vetorial (`drawable/ic_launcher_*`, `mipmap-anydpi-v26`), com versão vetorial para API 24 e 25 em `mipmap-anydpi`. Não há PNGs por densidade.
+- **Previews:** todo composable público de UI tem preview privada no fim do próprio arquivo. Use `@PreviewThemes` (claro e escuro) em componentes e `@PreviewScreens` (mais fonte 200% e tablet) em telas, sempre dentro de `ChampionsPreview { }`, que aplica o tema e troca as imagens do Coil por um placeholder. Dados de exemplo ficam em `ui/preview/PreviewData`. Telas são pré-visualizadas pela versão stateless (`HomeScreen`, nunca `HomeRoute`), com estados via `PreviewParameterProvider` e a lista via `flowOf(PagingData.from(...))`. Ao criar uma anotação de preview nova, acrescente-a ao `ignoreAnnotated` do `UnusedPrivateMember` no `detekt.yml`.
 - As Compose Rules do detekt exigem: parâmetro `modifier: Modifier = Modifier` em composables que emitem UI, callbacks no presente (`onRefresh`, não `onRefreshed`) e `rememberUpdatedState` para callbacks usados dentro de `LaunchedEffect`.
 - Testes de ViewModel usam `testutil/MainDispatcherRule` e `testutil/FakeChampionRepository`. Testes de UI usam `createComposeRule()` com Robolectric e `PagingData.from(lista)`. Evite `asSnapshot()` em fluxos com `cachedIn(viewModelScope)`, porque ele trava; a paginação é testada em `GetChampionsFeedUseCaseTest`.
 - Testes que usam Room rodam na JVM com **Robolectric** (`@RunWith(RobolectricTestRunner::class)` + `testutil/inMemoryDatabase()`), então também rodam na CI. Use `testutil/champion(id)` para criar campeões de teste.
@@ -66,7 +67,7 @@ O `champion.json` retorna a lista inteira de uma vez, sem paginação no servido
 - Dependências e plugins centralizados no version catalog `gradle/libs.versions.toml` — adicione libs lá e referencie via `libs.*`.
 - `compileSdk` 37.1 (exigido por Coil 3.7/Compose 1.13), `targetSdk` 37, Java 11, Gradle 9.5, configuration cache habilitado.
 - **detekt 1.23.8** (última estável) com `detekt-formatting` e Compose Rules 0.4.28. Versões mais novas das Compose Rules exigem o detekt 2.0, ainda em alfa. Configuração em `config/detekt/detekt.yml`, aplicada no projeto raiz; o `check` do `:app` depende dele.
-- CI: `.github/workflows/ci.yml` roda `./gradlew check assembleDebug` em push e PR para `main`/`develop`.
+- CI: `.github/workflows/ci.yml` roda `./gradlew check assembleDebug` em push e PR para `main`/`develop`. O cache do Gradle é salvo em `main` e `develop` (o padrão do `setup-gradle` é só a branch padrão) para não baixar tudo do Maven Central a cada execução, o que já causou HTTP 429. Pelo mesmo motivo, o `settings.gradle.kts` usa primeiro o espelho do Maven Central mantido pelo Google (`maven-central.storage-download.googleapis.com`) e deixa o `mavenCentral()` como alternativa: não remova o espelho. Evite plugins publicados só no Gradle Plugin Portal (por isso o `foojay-resolver-convention` do template foi removido).
 - Regras R8 ficam em `app/src/main/keepRules/` (convenção do AGP 9, não `proguard-rules.pro`); minificação está desligada no release.
 
 ## Comandos

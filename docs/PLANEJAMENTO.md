@@ -91,6 +91,12 @@ Navigation Compose entra na versão 2, junto com a tela de detalhe.
 - [x] README final da versão 1: screenshots, bibliotecas e versões, roadmap e melhorias
 - [x] Tema próprio (azul-marinho e dourado) com contraste verificado por teste nos modos claro e escuro
 
+### Etapa 8: previews e estabilidade da CI ✅
+- [x] Previews de todas as telas e componentes nos modos claro e escuro (`@PreviewThemes`)
+- [x] Previews da tela principal em todos os estados, também com fonte em 200% e em tablet (`@PreviewScreens`)
+- [x] Dados de exemplo e placeholder de imagem para as previews (`ui/preview`)
+- [x] CI: salvar o cache do Gradle na `develop`, repetir downloads que falham e baixar do espelho do Maven Central mantido pelo Google (HTTP 429 do Maven Central)
+
 ## Decisões
 
 1. **Ordenação e critério do carrossel:** na versão 1, os campeões aparecem na ordem em que vêm da API. Na versão 2, a ordenação será alterada com base em análises.
@@ -118,7 +124,7 @@ Navigation Compose entra na versão 2, junto com a tela de detalhe.
 
 ## Roadmap
 
-### Versão 1 (etapas 0 a 7)
+### Versão 1 (etapas 0 a 8)
 App com a tela principal (carrossel + lista infinita), cache offline e dados em `pt_BR`, na ordem da API.
 
 ### Versão 2

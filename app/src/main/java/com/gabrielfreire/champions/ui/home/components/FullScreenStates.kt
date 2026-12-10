@@ -17,6 +17,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.gabrielfreire.champions.R
+import com.gabrielfreire.champions.ui.preview.ChampionsPreview
+import com.gabrielfreire.champions.ui.preview.PreviewThemes
 
 @Composable
 fun FullScreenLoading(modifier: Modifier = Modifier) {
@@ -57,4 +59,24 @@ private fun CenteredColumn(
     ) {
         content()
     }
+}
+
+@PreviewThemes
+@Composable
+private fun FullScreenLoadingPreview() {
+    ChampionsPreview { FullScreenLoading() }
+}
+
+@PreviewThemes
+@Composable
+private fun FullScreenMessageWithRetryPreview() {
+    ChampionsPreview {
+        FullScreenMessage(message = stringResource(R.string.error_no_connection), onRetry = {})
+    }
+}
+
+@PreviewThemes
+@Composable
+private fun FullScreenMessagePreview() {
+    ChampionsPreview { FullScreenMessage(message = stringResource(R.string.home_empty)) }
 }
