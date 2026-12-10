@@ -99,6 +99,8 @@ Navigation Compose entra na versão 2, junto com a tela de detalhe.
 
 ## Decisões
 
+> As decisões abaixo citam as versões 2 e 3 como eram planejadas. Com o encerramento do projeto na versão 1, elas continuam no repositório [Wardex](https://github.com/gfreiresantos95/wardex).
+
 1. **Ordenação e critério do carrossel:** na versão 1, os campeões aparecem na ordem em que vêm da API. Na versão 2, a ordenação será alterada com base em análises.
 2. **Idioma dos dados:** na versão 1, `pt_BR` fixo. Na versão 2, essa funcionalidade será atualizada.
 3. **Tela de detalhe:** fica para a versão 2.
@@ -117,6 +119,8 @@ Navigation Compose entra na versão 2, junto com a tela de detalhe.
    - **Ícone:** letra "C" dourada dentro de um anel, sobre fundo azul-marinho. É adaptativo e tem versão monocromática (ícones temáticos do Android 13+). Para Android 7 (API 24 e 25), que não tem ícone adaptativo, há uma versão vetorial no lugar dos PNGs por densidade.
 
 ## Melhorias futuras (fora do roadmap)
+Não serão feitas neste repositório: seguem no [Wardex](https://github.com/gfreiresantos95/wardex).
+
 - Atualizar AGP, Compose BOM e Kotlin 2.5 juntos quando o Hilt suportar metadata 2.5
 - Migrar para o detekt 2.0 e as Compose Rules 0.6+ quando o detekt 2.0 for estável
 - Testes de screenshot (por exemplo, Roborazzi) para detectar mudanças visuais nos modos claro e escuro
@@ -124,8 +128,11 @@ Navigation Compose entra na versão 2, junto com a tela de detalhe.
 
 ## Roadmap
 
-### Versão 1 (etapas 0 a 8)
-App com a tela principal (carrossel + lista infinita), cache offline e dados em `pt_BR`, na ordem da API.
+### Versão 1 (etapas 0 a 8): concluída
+App com a tela principal (carrossel + lista infinita), cache offline e dados em `pt_BR`, na ordem da API. É a versão final deste repositório, que foi encerrado por cumprir todos os requisitos do desafio.
+
+### Continuidade
+As versões abaixo e as melhorias futuras continuam no repositório [Wardex](https://github.com/gfreiresantos95/wardex), criado para dar sequência ao app.
 
 ### Versão 2
 - Tela de detalhe do campeão (lore, habilidades e skins via `champion/{id}.json`), com Navigation Compose
